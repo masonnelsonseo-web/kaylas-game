@@ -2173,7 +2173,7 @@ function phone(){
   SFX.click();
   const now = new Date(), hh = ((now.getHours() + 11) % 12) + 1, mm = String(now.getMinutes()).padStart(2, '0');
   const av = cid => { const c = CH[cid]; return c.img && got(c.img) ? `<img src="${IMG + c.img}" alt="">` : bust(c.look); };
-  const lock = got('F02_ezra-photo.jpg') ? `background-image:url(${IMG}F02_ezra-photo.jpg)` : 'background:linear-gradient(#f6b07a,#9e3324 60%,#2a1a2a)';
+  const lock = got('F02_ezra-photo.jpg') ? `background-image:url(${IMG}F02_ezra-photo.jpg);background-position:center 7%` : 'background:linear-gradient(#f6b07a,#9e3324 60%,#2a1a2a)';
   const draw = (chat) => openOv(`<h2>Your phone</h2><div class="phone"><div class="scr"><div class="lock" style="${lock}"><b>${hh}:${mm}</b></div>
     ${chat ? `<div class="who"><div class="av">${av('brynn')}</div>Brynn</div><div style="display:flex;flex-direction:column;padding:6px 0 12px;flex:1">${chat}</div>` : `<div style="padding:14px;display:grid;gap:10px"><button class="pri" id="phK">Call Mark for a nudge</button><button id="phB">Text Brynn for the answer${hintsLeft() === Infinity ? '' : ` (${hintsLeft()} left)`}</button>${has('markCalled') ? '<button id="phM">Mark: missed call</button>' : ''}<p class="cap" style="color:#aaa;margin:0">Isla’s drawing is your wallpaper. Ezra’s photo is your lock screen. Priorities.</p></div>`}</div></div>`);
   draw();
