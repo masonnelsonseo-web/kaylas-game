@@ -268,11 +268,60 @@ button.sm{min-height:36px;font-size:14px;padding:0 11px}
 #credits .fin h3{font:400 clamp(26px,5cqw,56px)/1.05 Rye,Georgia,serif;margin:0 0 1cqw}
 #credits .fin .r{color:var(--sage);font:700 clamp(11px,1.4cqw,15px) Karla,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:2cqw}
 @media(max-width:700px){.cols{grid-template-columns:1fr}.dlg{grid-template-columns:1fr}.dlg .por{width:130px}.grid2{grid-template-columns:1fr}#msg{font-size:15px}.scol{min-height:200px}.polaroid{font-size:18px}.ccard{width:100%}}
+/* ---------- touch screens only (html.touch is never set on a mouse computer) ---------- */
+.touch .hsp{fill:transparent;cursor:pointer;outline:none}
+#fsBtn{display:none}
+#rotTip{display:none}
+@media (orientation:portrait) and (max-width:600px){
+  .touch #rotTip.on{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#2a1b12;border:1px solid var(--brass);color:#f3e7cb;font:15px/1.35 var(--T)}
+  .touch #rotTip svg{flex:none;width:34px;height:34px}
+  .touch #rotTip span{flex:1}
+  .touch #rotTip button{min-height:36px;padding:0 12px;font-size:14px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .touch header,.touch #msg,.touch #rotTip{display:none!important}
+  .touch body{min-height:0}
+  .touch .wrap{max-width:none;margin:0;padding:6px 8px;display:flex;gap:8px;align-items:center;justify-content:center;height:100vh;height:100dvh}
+  .touch #stage{flex:none;width:min(calc((100vh - 12px)*1.7778),calc(100vw - 166px));width:min(calc((100dvh - 12px)*1.7778),calc(100vw - 166px))}
+  .touch .bar{flex:0 1 180px;margin:0;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px;max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}
+  .touch .inv{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .touch .slot{width:auto;height:auto;aspect-ratio:1;padding:5px}
+  .touch #selinfo{grid-column:1/-1;font-size:12.5px;line-height:1.35;gap:5px}
+  .touch #selinfo button{min-height:34px;font-size:13px;padding:0 9px}
+  .touch .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .touch .tools button{min-height:40px;font-size:13.5px;padding:0 4px}
+  .touch #fsBtn.ok{display:block;grid-column:1/-1}
+  .touch .tut{gap:8px;margin:2px 0 12px}
+  .touch .tut div{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:14.5px;line-height:1.35}
+  .touch .tut svg{width:34px;height:34px}
+  .touch .diff{padding:9px 14px}
+  .touch .diff b{font-size:18px}
+  .touch .diff>span{font-size:14px;line-height:1.35}
+  .touch .ov{padding:8px}
+  .touch .panel{padding:16px 18px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  .touch .panel h2{font-size:21px;margin-bottom:8px}
+  .touch .dlg{grid-template-columns:120px minmax(0,1fr);gap:14px}
+  .touch .dname{font-size:19px}
+  .touch .dline{font-size:16px;min-height:3.5em;padding:10px 12px}
+  .touch #cap .ct{font-size:13.5px}
+  .touch #cap .vig{width:15cqw}
+  .touch .cu:has(.mapsvg) svg{width:auto;max-width:100%;max-height:calc(100dvh - 115px);margin:0 auto}
+  .touch .cu:has(.mapsvg)+.cap{margin-top:6px;font-size:13px}
+  .touch .panel:has(.phone){width:auto;max-width:100%}
+  .touch .panel:has(.phone) h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .touch .panel:has(.phone){padding-top:18px}
+  .touch .phone{width:min(640px,calc(100vw - 60px));border-radius:22px;padding:10px;margin-left:auto;margin-right:auto}
+  .touch .phone .scr{flex:1;display:grid;grid-template-columns:42% minmax(0,1fr);grid-auto-rows:min-content;min-height:0;max-height:calc(100dvh - 60px);overflow-y:auto;border-radius:14px}
+  .touch .phone .lock{grid-column:1;grid-row:1/span 12;height:auto;min-height:220px;align-self:stretch;position:sticky;top:0}
+  .touch .phone .scr>:not(.lock){grid-column:2}
+  .touch .phone .lock b{font-size:34px}
+}
 @media(prefers-reduced-motion:reduce){.relaxed .hs,.polaroid.target{animation:none}#toast{transition:none}.shake{animation:none}#title .tbg,#cshots .shot.kbz .img{animation:none}#credits .roll{animation-duration:0s}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div id="rotTip" role="note"><svg viewBox="0 0 34 34"><rect x="11" y="4" width="12" height="22" rx="3" fill="none" stroke="#a9c09a" stroke-width="2.4"/><path d="M6 24a12 12 0 0 0 20 6" fill="none" stroke="#ecc979" stroke-width="2.4" stroke-linecap="round"/><path d="M27 26l-1 4.5-4.5-1" fill="none" stroke="#ecc979" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn your phone sideways for the best view.</span><button id="rotX" type="button">OK</button></div>
   <header>
     <h1>The Secret of Whistle Creek Ranch<small>A ranch mystery for Kayla</small></h1>
     <div id="where"></div>
@@ -304,6 +353,7 @@ button.sm{min-height:36px;font-size:14px;padding:0 11px}
       <button id="mapBtn">Map</button>
       <button id="hintBtn">Phone</button>
       <button id="menuBtn">Menu</button>
+      <button id="fsBtn" type="button">Full screen</button>
     </div>
   </div>
 </div>
@@ -632,6 +682,9 @@ function sceneSVG(id, withHS){
   s += `<rect x="${vx}" width="1600" height="900" fill="url(#vig)" pointer-events="none" class="vigr"/>`;
   if(withHS){
     (sc.people ? sc.people() : []).forEach((p, i) => s += personSVG(p, i));
+    if(TOUCH){ const sw = $('#stage').clientWidth || 600, mu = Math.min(48*1600/sw, 220);
+      curHS.forEach((h, i) => { const [x, y, w, hh] = h.r; if(w >= mu && hh >= mu) return; const W2 = Math.max(w, mu), H2 = Math.max(hh, mu);
+        s += `<rect class="hsp" data-i="${i}" x="${x + w/2 - W2/2}" y="${y + hh/2 - H2/2}" width="${W2}" height="${H2}" rx="20" aria-hidden="true"/>`; }); }
     curHS.forEach((h, i) => { if(h.arrow) s += arrowGlyph(h.r, h.arrow); s += `<rect class="hs${has('u_' + id + '_' + h.r.join('_')) ? ' used' : ''}" data-i="${i}" x="${h.r[0]}" y="${h.r[1]}" width="${h.r[2]}" height="${h.r[3]}" rx="12" tabindex="0" role="button" aria-label="${esc(h.l)}"/>`; });
   }
   return s + '</svg>';
@@ -682,7 +735,7 @@ function act(h){
   }
   focusR = h.r; try{ h.act && h.act(); } finally { focusR = null; }
 }
-view.addEventListener('click', e => { if(panMoved){ panMoved = false; return; } const t = e.target.closest('.hs'); if(t) act(curHS[+t.dataset.i]); });
+view.addEventListener('click', e => { if(panMoved){ panMoved = false; return; } const t = e.target.closest(TOUCH ? '.hs, .hsp' : '.hs'); if(t) act(curHS[+t.dataset.i]); });
 view.addEventListener('keydown', e => { const t = e.target.closest('.hs'); if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); act(curHS[+t.dataset.i]); } });
 view.addEventListener('pointermove', e => {
   const t = e.target.closest('.hs'); if(!t){ label.style.opacity = 0; return; }
@@ -696,6 +749,9 @@ view.addEventListener('pointerleave', () => label.style.opacity = 0);
 let panX = 0, panHold = 0, panDrag = null, panMoved = false, edgeV = 0;
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+const TOUCH = !FINE && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+if(TOUCH) document.documentElement.classList.add('touch');
+const T = t => TOUCH && typeof t === 'string' ? t.replace(/(^|[^\w-])([Cc])lick(?= [a-z])/g, (m, a, c) => a + (c === 'C' ? 'Tap' : 'tap')) : t;
 function setPan(x){ const W = sceneW(S.scene); const nx = Math.min(Math.max(x, 0), W - 1600); if(nx === panX) return; panX = nx; const sv = view.querySelector('svg'); if(sv){ sv.setAttribute('viewBox', `${panX} 0 1600 900`); const vg = sv.querySelector('.vigr'); if(vg) vg.setAttribute('x', panX); } }
 function panTick(dt){ if(cineOn || titleOn || ov.classList.contains('on')) return; if(sceneW(S.scene) <= 1600) return; const v = panHold || edgeV; if(v) setPan(panX + v*dt); }
 function bindPan(){
@@ -713,7 +769,7 @@ function bindPan(){
 
 /* ---------- narration ---------- */
 const msg = $('#msg'), cap = $('#cap'); let mq = [], focusR = null, capFocus = null;
-function say(lines, focus){ mq = lines.slice(); capFocus = focus !== undefined ? focus : focusR; showMsg(); }
+function say(lines, focus){ mq = lines.slice().map(T); capFocus = focus !== undefined ? focus : focusR; showMsg(); }
 function showCap(){
   if(!mq.length){ cap.classList.remove('on'); return; }
   cap.innerHTML = `${capFocus ? '<div class="vig"></div>' : ''}<div class="ct"><div>${esc(mq[0])}</div><button class="cont" type="button">${mq.length > 1 ? 'Continue ▸' : 'Close ×'}</button></div>`;
@@ -732,7 +788,7 @@ function fullSVG(id){ const W = sceneW(id); return `<svg viewBox="0 0 ${W} 900" 
 cap.addEventListener('click', e => { if(!e.target.closest('.cont')) return; e.stopPropagation(); SFX.click(); if(mq.length > 1) mq.shift(); else mq = []; showMsg(); });
 function showMsg(){
   showCap();
-  if(!mq.length){ msg.className = ''; msg.innerHTML = `<span style="color:var(--mut)">${S.sel ? 'Click something in the scene to use the ' + esc(ITEMS[S.sel].name.toLowerCase()) + '.' : 'Click around the scene to look, talk, and move.'}</span>`; return; }
+  if(!mq.length){ msg.className = ''; msg.innerHTML = `<span style="color:var(--mut)">${T(S.sel ? 'Click something in the scene to use the ' + esc(ITEMS[S.sel].name.toLowerCase()) + '.' : 'Click around the scene to look, talk, and move.')}</span>`; return; }
   msg.className = mq.length > 1 ? 'more' : '';
   msg.innerHTML = `<div>${esc(mq[0])}</div>${mq.length > 1 ? '<span class="cont">Continue ▸</span>' : ''}`;
 }
@@ -748,7 +804,7 @@ function renderInv(){
     const id = S.inv[i];
     h += id ? `<button class="slot ${S.sel === id ? 'sel' : ''}" data-it="${id}" aria-label="${esc(ITEMS[id].name)}" title="${esc(ITEMS[id].name)}">${icon(id)}</button>` : `<div class="slot empty" aria-hidden="true"></div>`;
   }
-  if(S.sel){ const it = ITEMS[S.sel]; h += `<div id="selinfo"><span><b>${esc(it.name)}.</b> ${esc(it.d)}</span>${it.ex ? '<button class="sm" id="exBtn">Examine</button>' : ''}<button class="sm" id="putBtn">Put away</button></div>`; }
+  if(S.sel){ const it = ITEMS[S.sel]; h += `<div id="selinfo"><span><b>${esc(it.name)}.</b> ${T(esc(it.d))}</span>${it.ex ? '<button class="sm" id="exBtn">Examine</button>' : ''}<button class="sm" id="putBtn">Put away</button></div>`; }
   $('#inv').innerHTML = h;
   if(!mq.length) showMsg();
 }
@@ -765,7 +821,7 @@ function take(id){ S.inv = S.inv.filter(x => x !== id); if(S.sel === id) S.sel =
 /* ---------- overlay ---------- */
 const ov = $('#ov'), ovBody = $('#ovBody');
 let onClose = null, ovGen = 0;
-function openOv(html, cb){ ovGen++; ovBody.innerHTML = html; ov.classList.add('on'); onClose = cb || null; setTimeout(() => { const f = ovBody.querySelector('button, input'); (f || $('#ovX')).focus(); }, 30); }
+function openOv(html, cb){ ovGen++; ovBody.innerHTML = T(html); ov.classList.add('on'); onClose = cb || null; setTimeout(() => { const f = ovBody.querySelector('button, input'); (f || $('#ovX')).focus(); }, 30); }
 function closeOv(){ ov.classList.remove('on'); ovBody.innerHTML = ''; const c = onClose; onClose = null; if(c) c(); if(inGame) $('#obj').textContent = objective(); }
 $('#ovX').addEventListener('click', () => { SFX.click(); closeOv(); });
 ov.addEventListener('click', e => { if(e.target === ov) closeOv(); });
@@ -2200,9 +2256,9 @@ function menu(confirmNew){
   <button id="mHs">${$('#stage').classList.contains('showhs') ? 'Hide' : 'Show'} clickable spots (H)</button>
   ${confirmNew ? '<p style="margin:4px 0">Start over? Your current progress will be lost.</p><div class="row" style="justify-content:flex-start"><button class="pri" id="mYes">Yes, start over</button><button id="mNo">Cancel</button></div>' : '<button id="mNew">New game</button>'}
   </div><div class="help" style="margin-top:18px"><h3>How to play</h3>
-  <p>Move your mouse over the scene. Anything you can look at, talk to or walk to shows a label. Click it.</p>
+  <p>${TOUCH ? 'Tap anything in the scene. Spots you can look at, talk to or walk to have a dotted outline.' : 'Move your mouse over the scene. Anything you can look at, talk to or walk to shows a label. Click it.'}</p>
   <p>Click an inventory item to select it, then click something in the scene to use it there. Readable items have an Examine button.</p>
-  <p>Wide rooms scroll: move to the edge of the picture, drag, or use the side arrows.</p>
+  <p>${TOUCH ? 'Wide rooms scroll: drag the picture sideways, or use the side arrows.' : 'Wide rooms scroll: move to the edge of the picture, drag, or use the side arrows.'}</p>
   <p>Your casebook keeps your to-do list and every clue. Stuck? Text Brynn from your phone. The game saves itself as you play.</p></div>`);
   $('#mSound').onclick = () => { sound = !sound; try{ localStorage.setItem(KEY + '-snd', sound ? '1' : '0'); }catch(e){} menu(confirmNew); };
   $('#mAmb').onclick = () => { ambience = !ambience; try{ localStorage.setItem(KEY + '-amb', ambience ? '1' : '0'); }catch(e){} ambInit(); if(AMB.ready) AMB.master.gain.setTargetAtTime(ambience ? AMB_VOL : 0, AC.currentTime, .3); menu(confirmNew); };
@@ -2234,8 +2290,8 @@ const TUT = {
 function tutorial(){
   if(has('tut')) return; set('tut');
   openOv(`<h2>How to play</h2><div class="tut">
-  <div>${TUT.look}<span><b>Move your mouse over the picture.</b> A label appears on anything you can look at, talk to, or walk to. Click it.</span></div>
-  <div>${TUT.item}<span><b>Click an item at the bottom, then click where to use it.</b> Things you can read have an Examine button.</span></div>
+  <div>${TUT.look}<span>${TOUCH ? '<b>Tap anything in the picture.</b> Spots you can look at, talk to, or walk to have a dotted outline.' : '<b>Move your mouse over the picture.</b> A label appears on anything you can look at, talk to, or walk to. Click it.'}</span></div>
+  <div>${TUT.item}<span>${TOUCH ? '<b>Tap one of your items, then tap where to use it.</b> Things you can read have an Examine button.' : '<b>Click an item at the bottom, then click where to use it.</b> Things you can read have an Examine button.'}</span></div>
   <div>${TUT.phone}<span><b>Your casebook tracks every clue and what to do next.</b> Stuck? Your phone has a direct line to Brynn. The game saves itself.</span></div>
   </div><div class="row"><button class="pri" id="tutGo">Let’s ride</button></div>`);
   $('#tutGo').onclick = () => { SFX.click(); closeOv(); };
@@ -2459,6 +2515,19 @@ $('#title .tbg').style.backgroundImage = `url("${imgURL('T01_title.webp', 'yard'
 const saved = load();
 if(saved && saved.f && saved.f.talkedJune){ S = saved; } else { $('#contBtn').style.display = 'none'; S = fresh(); }
 bindPan(); if(!FINE) $('#stage').classList.add('showhs'); render();
+if(TOUCH){
+  let rotSeen = false; try{ rotSeen = localStorage.getItem(KEY + '-rot') === '1'; }catch(e){}
+  if(!rotSeen) $('#rotTip').classList.add('on');
+  $('#rotX').onclick = () => { $('#rotTip').classList.remove('on'); try{ localStorage.setItem(KEY + '-rot', '1'); }catch(e){} };
+  const fs = $('#fsBtn'), de = document.documentElement;
+  if(document.fullscreenEnabled && de.requestFullscreen){
+    fs.classList.add('ok');
+    const lbl = () => fs.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    fs.onclick = () => { SFX.click(); (document.fullscreenElement ? document.exitFullscreen() : de.requestFullscreen()).catch(() => {}); };
+    document.addEventListener('fullscreenchange', () => { lbl(); setTimeout(() => { if(inGame) render(); }, 250); });
+  }
+  let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if(inGame && !cineOn) render(); }, 250); });
+}
 $('#title').classList.add('on'); titleOn = true; say([]);
 $('#newBtn').onclick = () => { SFX.click(); newGame(); };
 $('#contBtn').onclick = () => { SFX.click(); $('#title').classList.remove('on'); titleOn = false; inGame = true; S = saved; repairSave(); render(); maybeEnd(); ambScene(S.scene); say(['Welcome back. You’re at ' + SC[S.scene].name.replace(/^The /, 'the ') + '.']); };
