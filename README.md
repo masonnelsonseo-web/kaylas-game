@@ -5,7 +5,7 @@ A point-and-click ranch mystery, made for Kayla.
 ## What's in this folder
 
 - `index.html`: the whole game
-- `art/`: every painting, portrait, close-up and icon (106 files)
+- `art/`: every painting, portrait, close-up and icon (108 files)
 - `snd/`: sound effects and background loops (11 files)
 - `manifest.webmanifest`: lets phones and tablets add the game to the Home Screen with the horseshoe icon
 
@@ -15,7 +15,7 @@ Keep the folder together. The game needs `art` and `snd` next to `index.html`.
 
 1. Unzip this file.
 2. On GitHub, create a new public repository, for example `whistle-creek`.
-3. GitHub's web uploader takes at most 100 files per upload, and `art` has 106, so upload in three rounds:
+3. GitHub's web uploader takes at most 100 files per upload, and `art` has 108, so upload in three rounds:
     1. **Add file > Upload files.** Drag in `index.html`, `manifest.webmanifest`, `README.md` and the `snd` folder. Commit.
     2. **Add file > Create new file.** Type `art/keep.txt` as the name, put any word in it, and commit. This makes the `art` folder.
     3. Click into the `art` folder on GitHub, then **Add file > Upload files**. Select about half the pictures from your unzipped `art` folder, drag them in and commit. Repeat with the other half.
