@@ -74,6 +74,7 @@ h1 small{display:block;font:italic 15px/1.3 var(--T);color:var(--mut);margin-top
 #title p{max-width:30em;font-size:clamp(13px,1.6cqw,17px);color:#eadcc2;margin:0 0 1.2em}
 #title .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
 #title .gift{font:italic clamp(13px,1.9cqw,20px) var(--T);color:#ecc979;margin:0 0 .5em}
+@container (max-width:640px){#title{padding:3% 5%}#title .gift{font-size:12px;margin-bottom:.3em}#title .kicker{font-size:9px;margin-bottom:.3em}#title h2{font-size:23px;margin-bottom:.25em}#title p{font-size:11.5px;line-height:1.35;margin-bottom:.7em}#title .row button{padding:6px 12px;font-size:13px}}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
 #msg{margin-top:10px;min-height:5.2em;border-radius:10px;padding:12px 16px;font:17px var(--T);cursor:default;display:flex;flex-direction:column;justify-content:center;background:repeating-linear-gradient(90deg,#3a2414 0 2px,#3f2816 2px 7px,#36210f 7px 11px),#3a2414;border:2px solid #8a6a2e;color:#f3e7cb}
 #msg.more{cursor:pointer}
@@ -2376,7 +2377,7 @@ function repairSave(){
   if(has('caught') && !has('morning')){ set('morning'); S.scene = 'barn'; panX = 400; }
   save();
 }
-const GIFT = { to:'Kayla', from:'', note:'' };
+const GIFT = { to:'Kayla', from:'Maymay', note:'Merry Christmas 2026!' };
 function ending(){
   set('solved');
   openOv(`<h2>Case closed</h2><div class="endart"><img src="${imgURL('E04_ending.webp', 'yard')}" alt="June and Walt on the porch"></div><div class="endtext">
@@ -2405,13 +2406,13 @@ function credits(){
     ['r', 'And the real stars, as themselves'], ['', 'Willow and Winter'], ['', 'Sadie'], ['', 'Oz and Dot Dot'], ['', 'Wilson'], ['', 'Monty'], ['', 'Cricket'],
     ['r', 'Special appearances'], ['', 'Mark, the nudge line'], ['', 'Brynn, the answer line'], ['', 'Isla, the artist'], ['', 'Ezra, the lock screen'],
     ...(got('F01_family-photo.jpg') ? [['fam', '']] : []),
-    ...(GIFT.to ? [['r', 'Made especially for'], ['big', GIFT.to]] : []), ...(GIFT.from ? [['r', 'With love from'], ['big', GIFT.from]] : []),
+    ...(GIFT.to ? [['r', 'Made especially for'], ['big', GIFT.to]] : []), ...(GIFT.from ? [['r', 'From'], ['big', GIFT.from]] : []), ...(GIFT.note ? [['i', GIFT.note]] : []),
     ['r', ' '], ['i', 'In memory of Hattie Pruitt, who never existed, and would have outridden all of us.'], ['r', ' '], ['i', 'Thank you for playing.']
   ];
   const kay = got('K01_kayla.webp') ? `<img src="${IMG}K01_kayla.webp" alt="Kayla" style="width:clamp(90px,14cqw,170px);border-radius:8px;margin:2cqw auto 0;display:block;box-shadow:0 6px 20px #000a">` : '';
   creditsEl.innerHTML = `<div class="roll">${rows.map(([c, t]) => c === 'kay' ? kay : c === 'fam' ? `<img src="${IMG}F01_family-photo.jpg" alt="" style="width:clamp(160px,34cqw,420px);border:8px solid #f4f1e8;margin:3cqw auto 0;display:block;transform:rotate(-2deg);box-shadow:0 8px 24px #000a">` : c === 'h3' ? `<h3>${esc(t)}</h3>` : `<div class="${c === 'i' ? '' : c}" ${c === 'i' ? 'style="font-style:italic"' : ''}>${esc(t)}</div>`).join('')}</div>`;
   later(() => creditsEl.classList.add('on'), 1400);
-  const fin = () => { ctimers.forEach(clearTimeout); ctimers = []; creditsEl.classList.add('on'); creditsEl.innerHTML = `<div class="fin"><h3>Whistle Creek Ranch</h3><div style="font-style:italic">Case closed. Every secret found.</div>${GIFT.to ? `<div class="r">Made especially for</div><div>${esc(GIFT.to)}</div>` : ''}${GIFT.from ? `<div class="r">With love from</div><div>${esc(GIFT.from)}</div>` : ''}<div class="r">Thank you for playing</div></div>`; buttons([{t:'Keep exploring', f:() => { cineClose(); render(); ambScene(S.scene); say(['Whistle Creek is quiet now. Somewhere in the kitchen, Monty is doing his Graham impression for an audience of corgis.']); }}, {t:'Play again', pri:true, f:() => { cineClose(); newGame(); }}]); };
+  const fin = () => { ctimers.forEach(clearTimeout); ctimers = []; creditsEl.classList.add('on'); creditsEl.innerHTML = `<div class="fin"><h3>Whistle Creek Ranch</h3><div style="font-style:italic">Case closed. Every secret found.</div>${GIFT.to ? `<div class="r">Made especially for</div><div>${esc(GIFT.to)}</div>` : ''}${GIFT.from ? `<div class="r">From</div><div>${esc(GIFT.from)}</div>` : ''}${GIFT.note ? `<div style="font-style:italic">${esc(GIFT.note)}</div>` : ''}<div class="r">Thank you for playing</div></div>`; buttons([{t:'Keep exploring', f:() => { cineClose(); render(); ambScene(S.scene); say(['Whistle Creek is quiet now. Somewhere in the kitchen, Monty is doing his Graham impression for an audience of corgis.']); }}, {t:'Play again', pri:true, f:() => { cineClose(); newGame(); }}]); };
   buttons([{t:'Skip credits', f:fin}]);
   later(fin, RM ? 1500 : 36000);
 }
@@ -2453,7 +2454,7 @@ function beginGame(d){
 }
 function prefetch(){ try{ curHS.forEach(h => { if(h.go && SC[h.go].file){ const f = SC[h.go].file(); if(f && got(f)){ const im = new Image(); im.src = IMG + f; } } }); }catch(e){} }
 try{ sound = localStorage.getItem(KEY + '-snd') !== '0'; ambience = localStorage.getItem(KEY + '-amb') !== '0'; }catch(e){}
-if(GIFT.to){ const gl = $('#giftLine'); gl.hidden = false; gl.textContent = 'Made especially for ' + GIFT.to + (GIFT.note ? '. ' + GIFT.note : ''); }
+if(GIFT.to){ const gl = $('#giftLine'); gl.hidden = false; gl.textContent = 'Made especially for ' + GIFT.to + (GIFT.from ? '. From ' + GIFT.from + (GIFT.note ? ', ' + GIFT.note : '') : (GIFT.note ? '. ' + GIFT.note : '')); }
 $('#title .tbg').style.backgroundImage = `url("${imgURL('T01_title.webp', 'yard')}")`;
 const saved = load();
 if(saved && saved.f && saved.f.talkedJune){ S = saved; } else { $('#contBtn').style.display = 'none'; S = fresh(); }

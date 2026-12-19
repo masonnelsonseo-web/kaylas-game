@@ -37,6 +37,6 @@ The game saves after every action and offers Continue when she comes back. Progr
 
 ## Changing things later
 
-- `GIFT` near the top of the script in `index.html` sets the "Made especially for" and "With love from" lines and the note on the title screen and in the credits.
+- `GIFT` near the top of the script in `index.html` sets the "Made especially for" and "From" lines and the note on the title screen and in the credits.
 - To swap a picture, replace the file in `art/` with one of the same name.
 - After any change, upload the changed files to the repo again. Her link stays the same.
